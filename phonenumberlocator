@@ -1,0 +1,72 @@
+# phone_lookup_offline.py
+# import phonenumbers
+# from phonenumbers import geocoder, carrier, timezone
+#
+# def lookup_number(number_str, region_hint=None, lang='en'):
+#     """
+#     number_str: phone number in international or national format
+#     region_hint: optional two-letter country code hint, e.g. 'US' (useful for local numbers)
+#     lang: language for geocoder description (default 'en')
+#     """
+#     try:
+#         # Parse the number. If it already has +countrycode, region_hint can be None.
+#         parsed = phonenumbers.parse(number_str, region_hint)
+#     except phonenumbers.NumberParseException as e:
+#         return {'error': f'NumberParseException: {str(e)}'}
+#
+#     info = {}
+#     info['raw_input'] = number_str
+#     info['e164'] = phonenumbers.format_number(parsed, phonenumbers.PhoneNumberFormat.E164)
+#     info['country_code'] = parsed.country_code
+#     info['national_number'] = parsed.national_number
+#     info['possible_number'] = phonenumbers.is_possible_number(parsed)
+#     info['valid_number'] = phonenumbers.is_valid_number(parsed)
+#     info['number_type'] = phonenumbers.number_type(parsed).name  # FIXED_LINE, MOBILE, etc.
+#
+#     # Human-readable location (not exact; region/city hint when available)
+#     try:
+#         info['location'] = geocoder.description_for_number(parsed, lang)
+#     except Exception:
+#         info['location'] = None
+#
+#     # Carrier (operator) name if available
+#     try:
+#         info['carrier'] = carrier.name_for_number(parsed, lang)
+#     except Exception:
+#         info['carrier'] = None
+#
+#     # Timezones associated with number
+#     try:
+#         info['timezones'] = timezone.time_zones_for_number(parsed)
+#     except Exception:
+#         info['timezones'] = []
+#
+#     return info
+#
+# if __name__ == '__main__':
+#     examples = [
+#         "+14155552671",   # US (example number)
+#         "020 7946 0018",  # London (national format)
+#         "+919876543210",  # India example
+#     ]
+#     for num in examples:
+#         print("Lookup:", num)
+#         result = lookup_number(num, region_hint=None)
+#         for k, v in result.items():
+#             print(f"  {k}: {v}")
+#         print("-" * 40)This is a sample Python script.
+
+# Press Ctrl+F5 to execute it or replace it with your code.
+# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+
+
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press F9 to toggle the breakpoint.
+
+
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
+
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
